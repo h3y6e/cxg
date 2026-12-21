@@ -16,9 +16,11 @@ Commit through `cxg lint`, which prints the message only when it is valid; add `
 cxg lint -m 'feat(auth): add social login' -m 'intent(auth): users asked to sign in with Google' | git commit -F -
 ```
 
+For a long message, pass a file (`cxg lint <file>`), not `-m "$(cat)"`. Pass trailers with `--trailer`; never filter the output.
+
 ## Action lines
 
-The body holds only action lines, `<action-type>(<scope>): <description>`. They are the record `cxg recall` reads back later, so write what the diff cannot show:
+The body holds only action lines, `<action-type>(<scope>): <description>`. `cxg recall` reads them back, so write what the diff cannot show:
 
 - `intent` — what the user wanted and why, in their terms
 - `decision` — the approach chosen over alternatives, and why
@@ -26,15 +28,11 @@ The body holds only action lines, `<action-type>(<scope>): <description>`. They 
 - `constraint` — a hard limit or dependency that shaped the change
 - `learned` — an API quirk or undocumented behavior worth knowing next time
 
-Write only what this session's conversation or investigation supports; when nothing does, commit the subject alone. A restated diff or a guessed reason misleads whoever recalls it.
+Write only what this session's conversation or investigation supports; when nothing does, commit the subject alone.
 
 Scopes are concept labels such as `auth` or `session-store`. Reuse the names earlier commits use, since `cxg recall <scope>` matches by prefix.
 
-## Examples
-
-```text
-fix(button): correct alignment on mobile viewport
-```
+## Example
 
 ```text
 feat(notifications): add weekly email digest
