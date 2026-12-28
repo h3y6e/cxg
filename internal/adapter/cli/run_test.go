@@ -114,7 +114,7 @@ func TestRunReportsFailures(t *testing.T) {
 			args:       []string{"lint", "--json", "--fix=invalid"},
 			linter:     unreadable,
 			wantCode:   2,
-			wantStderr: "invalid argument \"invalid\" for \"--fix\" flag: strconv.ParseBool: parsing \"invalid\": invalid syntax\nFix: cxg lint --help\n",
+			wantStderr: "invalid argument \"invalid\" for \"--fix\" flag: must be true or false\nFix: cxg lint --help\n",
 		},
 		{
 			name:       "when json is requested and reading the file fails, running the CLI writes an error record and exits one",
@@ -160,14 +160,14 @@ func TestRunReadsEnv(t *testing.T) {
 			env:        []string{"CXG_FIX=maybe", "CXG_JSON=1"},
 			linter:     unreadable,
 			wantCode:   2,
-			wantStdout: `{"schema":1,"valid":false,"errors":[],"error":{"code":"usage","message":"invalid CXG_FIX: strconv.ParseBool: parsing \"maybe\": invalid syntax","fix":"unset CXG_FIX"}}` + "\n",
+			wantStdout: `{"schema":1,"valid":false,"errors":[],"error":{"code":"usage","message":"invalid CXG_FIX: must be true or false","fix":"unset CXG_FIX"}}` + "\n",
 		}, {
 			name:       "when CXG_JSON is not a boolean, running the CLI reports a usage error and exits two",
 			args:       []string{"lint", "-m", "feat(auth): add login"},
 			env:        []string{"CXG_JSON=maybe"},
 			linter:     unreadable,
 			wantCode:   2,
-			wantStderr: "invalid CXG_JSON: strconv.ParseBool: parsing \"maybe\": invalid syntax\nFix: unset CXG_JSON\n",
+			wantStderr: "invalid CXG_JSON: must be true or false\nFix: unset CXG_JSON\n",
 		}}
 
 	runCases(t, tests)
